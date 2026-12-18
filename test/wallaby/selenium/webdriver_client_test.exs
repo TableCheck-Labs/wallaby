@@ -1,7 +1,7 @@
 defmodule Wallaby.WebdriverClientTest do
   use Wallaby.HttpClientCase, async: true
 
-  alias Wallaby.WebdriverClient, as: Client
+  alias Wallaby.Webdriver.JWPClient, as: Client
   alias Wallaby.{Element, Query, Session}
 
   @web_element_identifier "element-6066-11e4-a52e-4f735466cecf"
@@ -30,8 +30,7 @@ defmodule Wallaby.WebdriverClientTest do
         })
       end)
 
-      assert {:ok, response} = Client.create_session(base_url, capabilities)
-      assert %{"sessionId" => ^new_session_id} = response
+      assert {:ok, ^new_session_id} = Client.create_session(base_url, capabilities)
     end
   end
 
